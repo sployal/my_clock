@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoFlow | Focus Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400;700&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Effects -->
+        <div class="gradient-bg"></div>
+        <div class="noise-overlay"></div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">◷</span>
+                <span class="logo-text">CHRONO<span class="accent">FLOW</span></span>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Mode Switcher -->
+        <nav class="mode-switcher">
+            <button class="mode-btn active" data-mode="clock">
+                <span class="mode-icon">◴</span>
+                Clock
+            </button>
+            <button class="mode-btn" data-mode="stopwatch">
+                <span class="mode-icon">◷</span>
+                Stopwatch
+            </button>
+            <button class="mode-btn" data-mode="timer">
+                <span class="mode-icon">⏳</span>
+                Timer
+            </button>
+            <div class="mode-indicator"></div>
+        </nav>
+
+        <!-- Main Display -->
+        <main class="main-display">
+            <!-- Clock View -->
+            <section class="view clock-view active" id="clockView">
+                <div class="time-container">
+                    <div class="primary-time" id="clockTime">00:00</div>
+                    <div class="seconds-display" id="clockSeconds">00</div>
+                </div>
+                <div class="date-display" id="dateDisplay">Loading...</div>
+                <div class="timezone-display" id="timezoneDisplay">Local Time</div>
+            </section>
+
+            <!-- Timer View -->
+            <section class="view timer-view" id="timerView">
+                <div class="time-container">
+                    <div class="primary-time" id="timerDisplay">00:00:00</div>
+                </div>
+
+                <div class="timer-inputs">
+                    <label>
+                        H
+                        <input type="number" id="timerHours" min="0" max="99" value="0">
+                    </label>
+                    <label>
+                        M
+                        <input type="number" id="timerMinutes" min="0" max="59" value="1">
+                    </label>
+                    <label>
+                        S
+                        <input type="number" id="timerSeconds" min="0" max="59" value="0">
+                    </label>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn start" id="timerStartBtn">START</button>
+                    <button class="control-btn stop disabled" id="timerPauseBtn" disabled>PAUSE</button>
+                    <button class="control-btn reset" id="timerResetBtn">RESET</button>
+                </div>
+            </section>
+
+            <!-- Stopwatch View -->
+            <section class="view stopwatch-view" id="stopwatchView">
+                <div class="time-container">
+                    <div class="primary-time" id="stopwatchTime">00:00</div>
+                    <div class="milliseconds-display" id="milliseconds">.00</div>
+                </div>
+                
+                <div class="controls">
+                    <button class="control-btn start" id="startBtn">
+                        <span class="btn-text">START</span>
+                    </button>
+                    <button class="control-btn stop disabled" id="stopBtn" disabled>
+                        <span class="btn-text">STOP</span>
+                    </button>
+                    <button class="control-btn reset" id="resetBtn">
+                        <span class="btn-text">RESET</span>
+                    </button>
+                    <button class="control-btn lap" id="lapBtn" disabled>
+                        <span class="btn-text">LAP</span>
+                    </button>
+                </div>
+
+                <div class="laps-container" id="lapsContainer">
+                    <div class="laps-header">
+                        <span>LAP</span>
+                        <span>TIME</span>
+                        <span>TOTAL</span>
+                    </div>
+                    <div class="laps-list" id="lapsList"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Press <kbd>Space</kbd> to start/stop • <kbd>L</kbd> for lap • <kbd>R</kbd> to reset</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
