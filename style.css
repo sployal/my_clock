@@ -268,8 +268,8 @@ body {
 
 .primary-time {
     font-family: 'JetBrains Mono', monospace;
-    font-size: clamp(4rem, 15vw, 8rem);
-    font-weight: 100;
+    font-size: clamp(5rem, 18vw, 10rem);
+    font-weight: 700;
     line-height: 1;
     color: var(--text-primary);
     text-shadow: 0 0 30px var(--shadow-glow);
