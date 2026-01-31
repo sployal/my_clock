@@ -30,6 +30,7 @@ const elements = {
     clock: {
         time: document.getElementById('clockTime'),
         seconds: document.getElementById('clockSeconds'),
+        ampm: document.getElementById('ampmDisplay'),
         date: document.getElementById('dateDisplay'),
         timezone: document.getElementById('timezoneDisplay')
     },
@@ -156,13 +157,16 @@ function updateClock() {
     const minutes = String(now.getMinutes()).padStart(2, '0');
     const seconds = String(now.getSeconds()).padStart(2, '0');
     
+    let ampm = '';
     if (!state.use24Hour) {
+        ampm = hours >= 12 ? 'PM' : 'AM';
         hours = hours % 12 || 12;
     }
     
     const displayHours = String(hours).padStart(2, '0');
     elements.clock.time.textContent = `${displayHours}:${minutes}`;
     elements.clock.seconds.textContent = seconds;
+    elements.clock.ampm.textContent = ampm;
     
     // Date
     const options = { 

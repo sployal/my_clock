@@ -322,6 +322,16 @@ body {
     min-width: 3ch;
 }
 
+.ampm-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 600;
+    color: var(--accent-color);
+    opacity: 0.9;
+    min-width: 3.5ch;
+    text-align: center;
+}
+
 .date-display {
     font-size: 1.25rem;
     color: var(--text-secondary);
