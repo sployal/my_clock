@@ -2,6 +2,7 @@
 const state = {
     currentMode: 'clock',
     darkMode: localStorage.getItem('darkMode') === 'true' || false,
+    use24Hour: localStorage.getItem('use24Hour') === 'true' || true,
     stopwatch: {
         running: false,
         startTime: 0,
@@ -22,6 +23,7 @@ const state = {
 // DOM Elements
 const elements = {
     themeToggle: document.getElementById('themeToggle'),
+    formatToggle: document.getElementById('formatToggle'),
     modeBtns: document.querySelectorAll('.mode-btn'),
     modeIndicator: document.querySelector('.mode-indicator'),
     views: document.querySelectorAll('.view'),
@@ -61,6 +63,9 @@ function init() {
         document.documentElement.setAttribute('data-theme', 'dark');
     }
     
+    // Set initial format button text
+    elements.formatToggle.textContent = state.use24Hour ? '24H' : '12H';
+    
     // Set initial mode indicator position
     updateModeIndicator();
     
@@ -70,6 +75,7 @@ function init() {
     
     // Event listeners
     elements.themeToggle.addEventListener('click', toggleTheme);
+    elements.formatToggle.addEventListener('click', toggleTimeFormat);
     elements.modeBtns.forEach(btn => {
         btn.addEventListener('click', () => switchMode(btn.dataset.mode));
     });
@@ -101,6 +107,14 @@ function toggleTheme() {
         document.documentElement.removeAttribute('data-theme');
     }
     localStorage.setItem('darkMode', state.darkMode);
+}
+
+// Time Format Toggle
+function toggleTimeFormat() {
+    state.use24Hour = !state.use24Hour;
+    localStorage.setItem('use24Hour', state.use24Hour);
+    elements.formatToggle.textContent = state.use24Hour ? '24H' : '12H';
+    updateClock();
 }
 
 // Mode Switching
@@ -138,11 +152,16 @@ function updateClock() {
     const now = new Date();
     
     // Time
-    const hours = String(now.getHours()).padStart(2, '0');
+    let hours = now.getHours();
     const minutes = String(now.getMinutes()).padStart(2, '0');
     const seconds = String(now.getSeconds()).padStart(2, '0');
     
-    elements.clock.time.textContent = `${hours}:${minutes}`;
+    if (!state.use24Hour) {
+        hours = hours % 12 || 12;
+    }
+    
+    const displayHours = String(hours).padStart(2, '0');
+    elements.clock.time.textContent = `${displayHours}:${minutes}`;
     elements.clock.seconds.textContent = seconds;
     
     // Date
